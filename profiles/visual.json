@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "visual",
+  "name": "VISUAL",
+  "label": "VISUAL — prioritize image quality",
+  "description": "Use Sober's quality graphics mode and higher local texture/MSAA values where accepted.",
+  "version": 1,
+  "modified_at": "2026-12-09",
+  "settings": {
+    "graphics_optimization_mode": "quality",
+    "enable_hidpi": true,
+    "enable_gamemode": false
+  },
+  "fflags": {
+    "DFFlagTextureQualityOverrideEnabled": true,
+    "DFIntTextureQualityOverride": 3,
+    "FIntFRMMinGrassDistance": 0,
+    "FIntFRMMaxGrassDistance": 100,
+    "FIntDebugForceMSAASamples": 4
+  },
+  "kind": "builtin"
+}

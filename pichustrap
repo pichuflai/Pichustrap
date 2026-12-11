@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Simple direct launcher. Run as ./pichustrap from the extracted folder.
+set -euo pipefail
+HERE="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+exec "$HERE/run.sh" "$@"

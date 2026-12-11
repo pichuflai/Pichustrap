@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "id": "custom",
+  "name": "CUSTOM",
+  "label": "CUSTOM — user-defined settings",
+  "description": "A user-defined profile. Edit its settings and FFlags before applying.",
+  "version": 1,
+  "modified_at": "2026-12-09",
+  "settings": {},
+  "fflags": {},
+  "kind": "builtin"
+}

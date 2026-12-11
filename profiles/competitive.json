@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "competitive",
+  "name": "COMPETITIVE",
+  "label": "COMPETITIVE — reduced visual overhead",
+  "description": "A low-visual-overhead preset for users who prefer a less decorative presentation. It does not guarantee lower latency or higher FPS.",
+  "version": 1,
+  "modified_at": "2026-12-09",
+  "settings": {
+    "graphics_optimization_mode": "performance",
+    "enable_hidpi": false,
+    "enable_gamemode": true
+  },
+  "fflags": {
+    "DFFlagTextureQualityOverrideEnabled": true,
+    "DFIntTextureQualityOverride": 1,
+    "FIntFRMMinGrassDistance": 0,
+    "FIntFRMMaxGrassDistance": 0,
+    "FIntDebugForceMSAASamples": 1
+  },
+  "kind": "builtin"
+}

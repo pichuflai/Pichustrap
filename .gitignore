@@ -1,0 +1,43 @@
+.venv/
+.build-venv/
+.test-venv/
+build/
+dist/
+AppDir/
+*.spec
+__pycache__/
+*.pyc
+
+.pytest_cache/
+*.egg-info/
+Pichustrap-Texture-Packs/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.key
+secrets/
+credentials/
+cookies.txt
+auth.json
+token.json
+
+# Local runtime data and caches
+*.log
+logs/
+.cache/
+.local/
+*.sqlite
+*.sqlite3
+*.db
+.DS_Store
+
+# Additional test and tooling artifacts
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/

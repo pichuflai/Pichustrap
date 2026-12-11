@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "potato_pc",
+  "name": "POTATO PC",
+  "label": "POTATO PC — minimal graphics",
+  "description": "Most conservative built-in graphics preset for very constrained systems; visual quality is intentionally sacrificed.",
+  "version": 1,
+  "modified_at": "2026-12-09",
+  "settings": {
+    "graphics_optimization_mode": "performance",
+    "enable_hidpi": false,
+    "enable_gamemode": true
+  },
+  "fflags": {
+    "DFFlagTextureQualityOverrideEnabled": true,
+    "DFIntTextureQualityOverride": 0,
+    "FIntFRMMinGrassDistance": 0,
+    "FIntFRMMaxGrassDistance": 0,
+    "FIntDebugForceMSAASamples": 1
+  },
+  "kind": "builtin"
+}

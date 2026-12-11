@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "balanced",
+  "name": "BALANCED",
+  "label": "BALANCED — quality and performance",
+  "description": "General-purpose starting point with moderate visual settings.",
+  "version": 1,
+  "modified_at": "2026-12-09",
+  "settings": {
+    "graphics_optimization_mode": "balanced",
+    "enable_hidpi": false,
+    "enable_gamemode": true
+  },
+  "fflags": {
+    "DFFlagTextureQualityOverrideEnabled": true,
+    "DFIntTextureQualityOverride": 2,
+    "FIntFRMMinGrassDistance": 0,
+    "FIntFRMMaxGrassDistance": 100,
+    "FIntDebugForceMSAASamples": 1
+  },
+  "kind": "builtin"
+}

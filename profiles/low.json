@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "low",
+  "name": "LOW",
+  "label": "LOW — reduced graphics load",
+  "description": "Reduce selected graphics costs on constrained hardware.",
+  "version": 1,
+  "modified_at": "2026-12-09",
+  "settings": {
+    "graphics_optimization_mode": "performance",
+    "enable_hidpi": false,
+    "enable_gamemode": true
+  },
+  "fflags": {
+    "DFFlagTextureQualityOverrideEnabled": true,
+    "DFIntTextureQualityOverride": 1,
+    "FIntFRMMinGrassDistance": 0,
+    "FIntFRMMaxGrassDistance": 0,
+    "FIntDebugForceMSAASamples": 1
+  },
+  "kind": "builtin"
+}

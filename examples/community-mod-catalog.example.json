@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "Example community catalog",
+  "publisher": "Example publisher",
+  "mods": [
+    {
+      "id": "sample-textures",
+      "name": "Sample Textures",
+      "version": "1.0.0",
+      "description": "Demonstration metadata only.",
+      "author": "Example author",
+      "category": "Textures / Images",
+      "download_url": "https://downloads.example.org/sample-textures.zip",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "size_bytes": 1024,
+      "game_version": ""
+    }
+  ]
+}

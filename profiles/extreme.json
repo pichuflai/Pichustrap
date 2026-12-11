@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "extreme",
+  "name": "EXTREME",
+  "label": "EXTREME — minimum visual overhead",
+  "description": "Prioritize lower visual overhead; image quality may be reduced.",
+  "version": 1,
+  "modified_at": "2026-12-09",
+  "settings": {
+    "graphics_optimization_mode": "performance",
+    "enable_hidpi": false,
+    "enable_gamemode": true
+  },
+  "fflags": {
+    "DFFlagTextureQualityOverrideEnabled": true,
+    "DFIntTextureQualityOverride": 0,
+    "FIntFRMMinGrassDistance": 0,
+    "FIntFRMMaxGrassDistance": 0,
+    "FIntDebugForceMSAASamples": 1
+  },
+  "kind": "builtin"
+}
