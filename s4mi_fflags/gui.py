@@ -35,7 +35,7 @@ from .services.refresh_policy import (
     IDLE_REFRESH_INTERVAL_MS, resource_aware_refresh_interval_ms,
 )
 from .services.network_analyzer import NetworkHistory, run_probe
-from .services.benchmark_center import BenchmarkHistory, run_benchmarks
+from .services.benchmark_center import BenchmarkHistory, compare_benchmark_results, run_benchmarks
 from .services.visual_options import set_gray_sky
 from .services.validators import validate_config_text, safe_export
 from .services.update_center import (CURRENT_VERSION, load_manifest_url, save_manifest_url,
@@ -2683,7 +2683,24 @@ class App(tk.Tk):
         self.benchmark_values["cpu"].configure(text=f"{cpu:.4f} s" if isinstance(cpu, (int, float)) else "N/D")
         self.benchmark_values["memory"].configure(text=f"{memory:.1f} MiB/s" if isinstance(memory, (int, float)) else "N/D")
         self.benchmark_values["disk"].configure(text=f"{disk:.1f} MiB/s" if isinstance(disk, (int, float)) else "N/D")
-        self.benchmark_status.configure(text=f"Completado · {result.get('timestamp', 'N/D')} · pruebas sintéticas; no son FPS.", fg=C["green"])
+        status = f"Completado · {result.get('timestamp', 'N/D')} · pruebas sintéticas; no son FPS."
+        try:
+            recent = self.benchmark_history.recent(2)
+            if len(recent) == 2:
+                comparison = compare_benchmark_results(recent[1], recent[0])
+                if comparison["comparable"]:
+                    parts = []
+                    for key, label in (("cpu", "CPU"), ("memory", "RAM"), ("disk", "Disco")):
+                        metric = comparison["metrics"].get(key)
+                        if metric:
+                            parts.append(f"{label} {metric['change_percent']:+.1f}% {metric['status']}")
+                    if parts:
+                        status += " · vs. anterior: " + " / ".join(parts)
+                else:
+                    status += " · sin comparación: cargas distintas"
+        except (ValueError, TypeError, KeyError):
+            status += " · comparación anterior no disponible"
+        self.benchmark_status.configure(text=status, fg=C["green"])
         self._refresh_benchmark_history()
 
     def _refresh_benchmark_history(self):

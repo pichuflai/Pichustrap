@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 import os
 import statistics
 import tempfile
@@ -122,6 +123,69 @@ def run_benchmarks(*, cpu_iterations: int = CPU_ITERATIONS, cpu_runs: int = CPU_
             "Results vary with background load, thermal state, filesystem cache and storage device.",
             "Disk test uses a temporary file and removes it after the test.",
         ],
+    }
+
+
+def compare_benchmark_results(before: dict, after: dict) -> dict:
+    """Compare two runs only when their method and workload are identical.
+
+    Positive change_percent always means a measured improvement: lower CPU time
+    is better, while higher RAM/disk throughput is better. This is not an FPS score.
+    """
+    if not isinstance(before, dict) or not isinstance(after, dict):
+        raise ValueError("Benchmark results must be objects")
+
+    def value_at(result: dict, section: str, key: str):
+        block = result.get(section)
+        return block.get(key) if isinstance(block, dict) else None
+
+    comparable_fields = (
+        ("method", before.get("method"), after.get("method")),
+        ("cpu.iterations", value_at(before, "cpu", "iterations"), value_at(after, "cpu", "iterations")),
+        ("cpu.runs", value_at(before, "cpu", "runs"), value_at(after, "cpu", "runs")),
+        ("memory.bytes_touched", value_at(before, "memory", "bytes_touched"), value_at(after, "memory", "bytes_touched")),
+        ("disk.bytes_written", value_at(before, "disk", "bytes_written"), value_at(after, "disk", "bytes_written")),
+    )
+    mismatches = [name for name, old, new in comparable_fields if old is None or new is None or old != new]
+    if mismatches:
+        return {
+            "schema": 1, "comparable": False,
+            "reason": "Las ejecuciones usan métodos o cargas diferentes: " + ", ".join(mismatches),
+            "metrics": {},
+            "policy": "No se calcula una mejora cuando los parámetros no coinciden.",
+        }
+
+    specifications = (
+        ("cpu", "median_seconds", "lower"),
+        ("memory", "mib_per_second", "higher"),
+        ("disk", "write_mib_per_second", "higher"),
+    )
+    metrics = {}
+    for section, key, direction in specifications:
+        old = value_at(before, section, key)
+        new = value_at(after, section, key)
+        if (isinstance(old, bool) or isinstance(new, bool)
+                or not isinstance(old, (int, float)) or not isinstance(new, (int, float))):
+            continue
+        try:
+            old_number, new_number = float(old), float(new)
+        except (OverflowError, ValueError):
+            continue
+        if not math.isfinite(old_number) or not math.isfinite(new_number) or old_number <= 0 or new_number <= 0:
+            continue
+        raw_change = (new_number - old_number) / old_number * 100.0
+        improvement = -raw_change if direction == "lower" else raw_change
+        status = "improved" if improvement > 0.5 else "regressed" if improvement < -0.5 else "unchanged"
+        metrics[section] = {
+            "before": old_number, "after": new_number,
+            "change_percent": round(improvement, 2), "status": status,
+            "unit": "seconds" if section == "cpu" else "MiB/s",
+        }
+    return {
+        "schema": 1, "comparable": bool(metrics),
+        "reason": None if metrics else "No hay métricas numéricas válidas en común.",
+        "metrics": metrics,
+        "policy": "Comparación local de pruebas sintéticas; no representa FPS ni garantiza mejoras dentro de Roblox.",
     }
 
 

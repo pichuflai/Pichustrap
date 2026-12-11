@@ -1,4 +1,7 @@
+# Python environments and build output
 .venv/
+venv/
+.env/
 .build-venv/
 .test-venv/
 build/
@@ -6,8 +9,56 @@ dist/
 AppDir/
 *.spec
 __pycache__/
-*.pyc
-
+*.py[cod]
+*$py.class
 .pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.eggs/
 *.egg-info/
+
+# Local secrets and credentials (keep .env.example shareable)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+tokens.json
+cookies.txt
+.secrets/
+
+# Local application state, logs, caches and backups
+*.log
+*.tmp
+*.bak
+*.backup
+*.old
+*.swp
+*.swo
+*~
+config.json
+config.local.json
+settings.local.json
+benchmark-history.json
+network-history.json
+crash-reports/
+cache/
+
+# User-generated content and local exports
 Pichustrap-Texture-Packs/
+exports/
+reports-local/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

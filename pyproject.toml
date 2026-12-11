@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pichustrap-roblox-optimizer"
-version = "5.0.0-dev.52"
+version = "5.0.0-dev.53"
 description = "Pichustrap — Linux gaming monitoring suite and Sober configuration toolkit"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from s4mi_fflags.services.benchmark_center import BenchmarkHistory, run_benchmarks
+from s4mi_fflags.services.benchmark_center import BenchmarkHistory, compare_benchmark_results, run_benchmarks
 
 
 class BenchmarkCenterTests(unittest.TestCase):
@@ -31,6 +31,36 @@ class BenchmarkCenterTests(unittest.TestCase):
             run_benchmarks(memory_bytes=128 * 1024 * 1024)
         with self.assertRaises(ValueError):
             run_benchmarks(disk_bytes=128 * 1024 * 1024)
+
+    def test_comparison_only_compares_identical_workloads_and_marks_improvement(self):
+        before = {
+            "method": "synthetic-local-v1",
+            "cpu": {"iterations": 10000, "runs": 3, "median_seconds": 2.0},
+            "memory": {"bytes_touched": 1024 * 1024, "mib_per_second": 100.0},
+            "disk": {"bytes_written": 1024 * 1024, "write_mib_per_second": 50.0},
+        }
+        after = {
+            "method": "synthetic-local-v1",
+            "cpu": {"iterations": 10000, "runs": 3, "median_seconds": 1.8},
+            "memory": {"bytes_touched": 1024 * 1024, "mib_per_second": 110.0},
+            "disk": {"bytes_written": 1024 * 1024, "write_mib_per_second": 45.0},
+        }
+        result = compare_benchmark_results(before, after)
+        self.assertTrue(result["comparable"])
+        self.assertEqual(result["metrics"]["cpu"]["status"], "improved")
+        self.assertEqual(result["metrics"]["memory"]["status"], "improved")
+        self.assertEqual(result["metrics"]["disk"]["status"], "regressed")
+        self.assertIn("no representa FPS", result["policy"])
+
+    def test_comparison_rejects_different_workloads(self):
+        before = {"method": "synthetic-local-v1", "cpu": {"iterations": 10000, "runs": 3},
+                  "memory": {"bytes_touched": 1024 * 1024}, "disk": {"bytes_written": 1024 * 1024}}
+        after = {"method": "synthetic-local-v1", "cpu": {"iterations": 20000, "runs": 3},
+                 "memory": {"bytes_touched": 1024 * 1024}, "disk": {"bytes_written": 1024 * 1024}}
+        result = compare_benchmark_results(before, after)
+        self.assertFalse(result["comparable"])
+        self.assertIn("cpu.iterations", result["reason"])
+        self.assertEqual(result["metrics"], {})
 
     def test_history_persists_and_is_bounded(self):
         with tempfile.TemporaryDirectory() as directory:
