@@ -17,7 +17,10 @@ import zipfile
 from pathlib import Path
 from typing import Any
 
-CURRENT_VERSION = "5.0.0-dev.44"
+from .. import __version__
+
+# Keep update checks aligned with the version shown by the application/package.
+CURRENT_VERSION = __version__
 MAX_MANIFEST_BYTES = 1024 * 1024
 MAX_DOWNLOAD_BYTES = 500 * 1024 * 1024
 _VERSION_RE = re.compile(r"^v?(\d+)\.(\d+)\.(\d+)(?:[-+][0-9A-Za-z.-]+)?$")

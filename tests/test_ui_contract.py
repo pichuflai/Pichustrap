@@ -217,7 +217,7 @@ class ApplicationVersionUIContractTests(unittest.TestCase):
         pyproject_text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
         match = re.search(r'^version\s*=\s*"([^"]+)"', pyproject_text, re.MULTILINE)
         self.assertIsNotNone(match)
-        self.assertEqual(__version__, "5.0.0-dev.51")
+        self.assertEqual(__version__, "5.0.0-dev.52")
         self.assertEqual(__version__, match.group(1))
         self.assertIn("from . import __version__", SOURCE)
         self.assertIn('f"Pichustrap {__version__}  •  Linux"', SOURCE)

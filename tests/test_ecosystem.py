@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 from unittest.mock import patch
 
+from s4mi_fflags import __version__
 from s4mi_fflags.services.game_center import build_game_center_snapshot
 from s4mi_fflags.services.update_center import (
     CURRENT_VERSION, check_for_updates, download_verified_release, load_manifest_url, save_manifest_url,
@@ -28,6 +29,9 @@ class FakeResponse(io.BytesIO):
 
 
 class EcosystemTests(unittest.TestCase):
+    def test_update_center_version_tracks_application_version(self):
+        self.assertEqual(CURRENT_VERSION, __version__)
+
     @classmethod
     def setUpClass(cls):
         from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey

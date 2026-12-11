@@ -1,6 +1,6 @@
-# Pichustrap 5.0.0-dev.22 — MAX FPS Engine
+# Pichustrap 5.0.0-dev.52 — MAX FPS Engine
 
-**Pichustrap 5.0.0-dev.22** is a Linux desktop suite for managing Roblox through Sober (Flatpak). It uses Python 3.10+, Tkinter and Pillow, with separate services for launching, configuration, profiles, backups, monitoring and texture processing.
+**Pichustrap 5.0.0-dev.52** is a Linux desktop suite for managing Roblox through Sober (Flatpak). It uses Python 3.10+, Tkinter and Pillow, with separate services for launching, configuration, profiles, backups, monitoring and texture processing.
 
 > Pichustrap does not guarantee higher FPS. Fast Flags are experimental: Roblox/Sober may ignore, remove or change their behavior. Keep backups and test changes individually.
 
